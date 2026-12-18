@@ -1,0 +1,247 @@
+{
+  "profile_name": "Sample user",
+  "is_sample": true,
+  "currency": "CAD",
+  "settings": {
+    "timezone": "America/Vancouver",
+    "sleep_hours": 7.5,
+    "water_goal": 8,
+    "water_every_min": 60,
+    "travel_to_min": 45,
+    "travel_home_min": 60,
+    "wake_before_day_job_min": 30,
+    "class_start": "21:30",
+    "class_min": 60
+  },
+  "reminders": {
+    "water": true,
+    "meals": true,
+    "shift_prep": true,
+    "class": true,
+    "bedtime": true,
+    "wake_up": false
+  },
+  "names": {
+    "day_job": "Day job",
+    "day_job_where": "work from home",
+    "shift": "Retail job",
+    "shift_where": "in store",
+    "class": "Evening AI class"
+  },
+  "day_job_hours": {
+    "start": "07:00",
+    "end": "15:30"
+  },
+  "usual_week": [
+    {
+      "day_job": true,
+      "shift": null
+    },
+    {
+      "day_job": true,
+      "shift": null
+    },
+    {
+      "day_job": true,
+      "shift": [
+        "16:30",
+        "21:30"
+      ]
+    },
+    {
+      "day_job": true,
+      "shift": [
+        "16:30",
+        "21:30"
+      ]
+    },
+    {
+      "day_job": true,
+      "shift": [
+        "16:30",
+        "21:30"
+      ]
+    },
+    {
+      "day_job": false,
+      "shift": "tbd"
+    },
+    {
+      "day_job": false,
+      "shift": "tbd"
+    }
+  ],
+  "water_log": {
+    "2026-12-16": 6,
+    "2026-12-15": 8,
+    "2026-12-14": 8,
+    "2026-12-13": 6,
+    "2026-12-12": 7,
+    "2026-12-11": 8,
+    "2026-12-10": 8,
+    "2026-12-09": 9,
+    "2026-12-08": 8,
+    "2026-12-07": 5,
+    "2026-12-06": 8,
+    "2026-12-05": 5,
+    "2026-12-04": 8
+  },
+  "finance": {
+    "take_home": 3800,
+    "take_home_is_estimate": true,
+    "income": [
+      {
+        "source": "Day job",
+        "hourly": 20.0,
+        "hours_per_week": 40,
+        "first_payday": "2026-12-04",
+        "every_days": 14
+      },
+      {
+        "source": "Retail job",
+        "hourly": 18.5,
+        "hours_per_week": 22.5,
+        "first_payday": "2026-12-11",
+        "every_days": 14
+      }
+    ],
+    "per_paycheck": {
+      "savings": 100,
+      "cards": 150
+    },
+    "payday_notes": {},
+    "no_transfer_days": [],
+    "budget": [
+      {
+        "item": "Rent",
+        "budget": 1450,
+        "note": ""
+      },
+      {
+        "item": "Student loan",
+        "budget": 500,
+        "note": ""
+      },
+      {
+        "item": "Groceries",
+        "budget": 350,
+        "note": ""
+      },
+      {
+        "item": "Transit pass",
+        "budget": 110,
+        "note": ""
+      },
+      {
+        "item": "Internet",
+        "budget": 60,
+        "note": ""
+      },
+      {
+        "item": "Phone",
+        "budget": 45,
+        "note": ""
+      },
+      {
+        "item": "Subscriptions",
+        "budget": 30,
+        "note": ""
+      },
+      {
+        "item": "Personal expenses",
+        "budget": 250,
+        "note": ""
+      },
+      {
+        "item": "Savings",
+        "budget": 400,
+        "note": "$100 x 4 paychecks"
+      }
+    ],
+    "bills": [
+      {
+        "bill": "Rent",
+        "amount": 1450,
+        "due_day": 1
+      },
+      {
+        "bill": "Student loan",
+        "amount": 500,
+        "due_day": 15
+      },
+      {
+        "bill": "Phone",
+        "amount": 45,
+        "due_day": 20
+      },
+      {
+        "bill": "Internet",
+        "amount": 60,
+        "due_day": 22
+      },
+      {
+        "bill": "Transit pass",
+        "amount": 110,
+        "due_day": 28
+      },
+      {
+        "bill": "Subscriptions",
+        "amount": 30,
+        "due_day": 5
+      }
+    ],
+    "cards": [
+      {
+        "name": "Card A",
+        "balance": 2800,
+        "apr": 20.99,
+        "min_payment": null
+      },
+      {
+        "name": "Card B",
+        "balance": 600,
+        "apr": 19.99,
+        "min_payment": null
+      }
+    ],
+    "monthly_card_payment": 600,
+    "spreadsheet_plan": null,
+    "sample_expenses": [
+      {
+        "day": "2026-12-02",
+        "category": "Groceries",
+        "description": "Weekly groceries",
+        "amount": 82.4,
+        "method": "Debit"
+      },
+      {
+        "day": "2026-12-05",
+        "category": "Personal expenses",
+        "description": "Coffee with a friend",
+        "amount": 11.25,
+        "method": "Credit"
+      },
+      {
+        "day": "2026-12-09",
+        "category": "Groceries",
+        "description": "Weekly groceries",
+        "amount": 74.1,
+        "method": "Debit"
+      },
+      {
+        "day": "2026-12-12",
+        "category": "Personal expenses",
+        "description": "Winter gloves",
+        "amount": 28.0,
+        "method": "Credit"
+      },
+      {
+        "day": "2026-12-16",
+        "category": "Groceries",
+        "description": "Weekly groceries",
+        "amount": 91.35,
+        "method": "Debit"
+      }
+    ]
+  }
+}
