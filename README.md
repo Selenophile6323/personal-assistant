@@ -6,7 +6,7 @@ phone widget and a budget spreadsheet; this app brings them together.
 
 **Built with:** Python, Streamlit, SQLite, pandas, Altair, pytest
 
-> 🔗 **Live demo:** _add your Streamlit link here_
+> 🔗 **Live demo:** https://selenophile-personal-assistant.streamlit.app
 > The demo uses made-up sample data.
 
 ![Today page](screenshots/today.png)
