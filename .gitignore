@@ -1,0 +1,6 @@
+# Your real data stays on your computer, never on GitHub
+data/personal/
+data/*.db
+__pycache__/
+.pytest_cache/
+.venv/
