@@ -17,6 +17,7 @@ phone widget and a budget spreadsheet; this app brings them together.
 |---|---|
 | **Today** | See what's on now and next, tonight's bedtime and sleep, a timeline of the day, a checklist, a water tracker with a 14-day chart, today's reminders, upcoming paydays and bills, a quick expense log, and three good things to write before bed. A new quote and affirmation each day. |
 | **Schedule** | A week at a glance on 24-hour bars, wake and bed times for each day, and warnings (tight gaps between jobs, short nights, unknown shift times). Change any single day's shift. When a shift clashes with class, the app finds a free hour later in the week to watch the recording. |
+| **Appointments** | Add upcoming appointments (date, time, place, notes). The Today page shows a reminder the day before and on the day, and each one can be downloaded as a calendar file that sets a phone alert the day before. |
 | **Budget** | Log expenses and paycheques, compare spending with each budget line, edit the monthly budget, add bill due days, and see upcoming paydays with planned savings and card transfers. Export expenses to CSV. |
 | **Debt payoff** | Enter card balances and rates, choose a monthly payment and a strategy (highest interest first or smallest balance first), and see the debt-free date, total interest, a balance chart, a "what if I pay more" table and a month-by-month schedule. |
 | **Settings** | Sleep and water goals, travel times, class time, job names and hours, the usual week, reminders, a JSON backup download, and a reset. |
@@ -30,13 +31,14 @@ phone widget and a budget spreadsheet; this app brings them together.
 
 ```
 app.py              the entry point: sets up the pages and sidebar
-views/              one file per page (today, schedule, budget, debt, settings)
+views/              one file per page (today, schedule, appointments, budget, debt, settings)
 core/planner.py     builds each day's plan: wake, meals, work, travel, class, bedtime, free time
 core/money.py       paydays, bill dates and the card payoff simulation
+core/appointments.py upcoming appointments, day-before reminders, calendar (.ics) files
 core/store.py       SQLite storage: everything you log or edit is saved here
 core/ui.py          shared helpers: chart styles, tiles, quotes, time zone
 data/sample/        the made-up starting profile used by the public demo
-tests/              pytest tests for the planner and the money maths
+tests/              pytest tests for the planner, appointments and the money maths
 ```
 
 - **The planning and money logic has no Streamlit code in it,** so it is tested on its own
