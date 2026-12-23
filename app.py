@@ -12,6 +12,7 @@ st.set_page_config(page_title="Personal assistant", page_icon="🗓️", layout=
 pages = [
     st.Page("views/today.py", title="Today", icon="☀️", default=True),
     st.Page("views/schedule.py", title="Schedule", icon="🗓️"),
+    st.Page("views/appointments.py", title="Appointments", icon="📌"),
     st.Page("views/budget.py", title="Budget", icon="💵"),
     st.Page("views/debt.py", title="Debt payoff", icon="📉"),
     st.Page("views/settings.py", title="Settings", icon="⚙️"),
