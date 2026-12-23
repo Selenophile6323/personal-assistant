@@ -4,10 +4,11 @@ from datetime import time
 import pandas as pd
 import streamlit as st
 
-from core import store
+from core import store, sync, sync_ui
 from core.planner import DAY_NAMES
 
 st.title("Settings")
+sync_ui.account_box()
 s = store.get("settings")
 names = store.get("names")
 hours = store.get("day_job_hours")
@@ -97,6 +98,9 @@ st.subheader("Your data")
 st.download_button("Download a backup (JSON)", json.dumps(store.export_all(), indent=2),
                    "assistant-backup.json", mime="application/json")
 with st.expander("Start over"):
+    if sync.signed_in_as():
+        st.write("Sign out of sharing at the top of this page first. Otherwise the shared data would come straight back.")
+        st.stop()
     st.write("This deletes everything you've logged and changed, and reloads the starting profile.")
     if st.checkbox("Yes, I want to delete my logged data"):
         if st.button("Delete and start over", type="primary"):

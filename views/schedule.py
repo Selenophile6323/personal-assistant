@@ -9,6 +9,7 @@ from core.planner import DAY_NAMES, dur, fmt, plan_week, to_hhmm
 cfg = ui.config()
 names = store.get("names")
 today, minute = ui.plan_day_and_minute()
+ver = st.session_state.get("data_version", 0)
 
 st.title("Schedule")
 
@@ -42,8 +43,8 @@ with st.expander(f"Weekend {names['shift']} shifts this week" + (" (times needed
             start = time(*divmod(sh[0], 60)) if isinstance(sh, list) else time(13, 0)
             with col:
                 st.markdown(f"**{d:%A %b} {d.day}**")
-                working = st.toggle("Working", value=sh is not None, key=f"work-{d}")
-                begins = st.time_input("Starts", start, step=900, key=f"start-{d}")
+                working = st.toggle("Working", value=sh is not None, key=f"work-{ver}-{d}")
+                begins = st.time_input("Starts", start, step=900, key=f"start-{ver}-{d}")
             picks.append((d, working, begins))
         if st.form_submit_button("Save weekend", type="primary"):
             for d, working, begins in picks:

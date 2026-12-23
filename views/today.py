@@ -15,6 +15,7 @@ monday = today - timedelta(days=today.weekday())
 plan = plan_week(monday, cfg)[today.weekday()]
 key = today.isoformat()
 settings = store.get("settings")
+ver = st.session_state.get("data_version", 0)     # goes up when the phone sends changes, so boxes redraw
 
 st.title(f"{today:%A, %B} {today.day}")
 st.markdown(f"*“{ui.daily(ui.QUOTES, today)}”*  \n✨ {ui.daily(ui.MANTRAS, today, 5)}")
@@ -60,7 +61,7 @@ with left:
     ticked = 0
     for b in items:
         was = b.key in done
-        now_val = st.checkbox(f"**{fmt(b.start)}**  {b.label}", value=was, key=f"chk-{key}-{b.key}")
+        now_val = st.checkbox(f"**{fmt(b.start)}**  {b.label}", value=was, key=f"chk-{ver}-{key}-{b.key}")
         if now_val != was:
             store.set_done(key, b.key, now_val)
         ticked += now_val
@@ -144,9 +145,9 @@ st.divider()
 st.subheader("Three good things today")
 saved = store.gratitude(key)
 for i in range(3):
-    val = st.text_input(f"Good thing {i + 1}", value=saved[i], key=f"grat-{key}-{i}",
+    val = st.text_input(f"Good thing {i + 1}", value=saved[i], key=f"grat-{ver}-{key}-{i}",
                         label_visibility="collapsed", placeholder=f"Good thing {i + 1}")
     if val != saved[i]:
         store.set_gratitude(key, i, val)
-written = sum(1 for i in range(3) if st.session_state.get(f"grat-{key}-{i}"))
+written = sum(1 for i in range(3) if st.session_state.get(f"grat-{ver}-{key}-{i}"))
 st.caption("All three written. Sleep well." if written == 3 else f"{written} of 3 written.")

@@ -38,6 +38,8 @@ core/appointments.py upcoming appointments, day-before reminders, calendar (.ics
 core/store.py       SQLite storage: everything you log or edit is saved here
 core/ui.py          shared helpers: chart styles, tiles, quotes, time zone
 data/sample/        the made-up starting profile used by the public demo
+core/sync.py        optional: shares data with the phone app through a private Supabase login
+core/sync_ui.py     the sign-in box, status line and when to sync
 tests/              pytest tests for the planner, appointments and the money maths
 ```
 
@@ -49,6 +51,9 @@ tests/              pytest tests for the planner, appointments and the money mat
   is saved to the database.
 - **Privacy:** real numbers live in `data/personal/profile.json`, which is in `.gitignore`. Without it,
   the app runs on `data/sample/profile.json`, so the public version never shows real data.
+
+- **Phone:** a [companion phone app](https://github.com/Selenophile6323/personal-assistant-phone) for iPhone and Android shares the same data. SQLite stays the main copy on the laptop; changes are
+  compared with the last sync and sent or fetched, so both keep working offline. The public demo never syncs.
 
 ## Run it on your computer
 

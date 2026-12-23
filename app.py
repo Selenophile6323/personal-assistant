@@ -5,7 +5,7 @@ Run it with:   streamlit run app.py
 
 import streamlit as st
 
-from core import ui
+from core import sync_ui, ui
 
 st.set_page_config(page_title="Personal assistant", page_icon="🗓️", layout="wide")
 
@@ -19,4 +19,7 @@ pages = [
 ]
 
 ui.sidebar_note()
-st.navigation(pages).run()
+page = st.navigation(pages)
+sync_ui.fetch_from_phone()     # does nothing unless you've signed in on the Settings page
+page.run()
+sync_ui.send_to_phone()
