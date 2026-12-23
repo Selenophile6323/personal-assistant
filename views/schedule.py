@@ -25,6 +25,36 @@ if c.button("Next ▶", width="stretch"):
 monday = today - timedelta(days=today.weekday()) + timedelta(weeks=st.session_state.week_offset)
 d.markdown(f"#### Week of {monday:%B} {monday.day}")
 
+# ---- this week's weekend shifts ---------------------------------------------------
+# Weekend shift times change every week, so they get their own quick form.
+weekend = [monday + timedelta(days=5), monday + timedelta(days=6)]
+unknown = [d for d in weekend if cfg.spec(d)["shift"] == "tbd"]
+with st.expander(f"Weekend {names['shift']} shifts this week" + (" (times needed)" if unknown else ""),
+                 expanded=bool(unknown)):
+    st.caption("Pick when each shift starts. The end time is worked out from the shift length.")
+    with st.form(f"weekend-{monday}"):
+        length = st.number_input("Shift length (hours)", min_value=1.0, max_value=12.0, step=0.5,
+                                 value=float(cfg.settings.get("weekend_shift_hours", 5)))
+        cols = st.columns(2)
+        picks = []
+        for col, d in zip(cols, weekend):
+            sh = cfg.spec(d)["shift"]
+            start = time(*divmod(sh[0], 60)) if isinstance(sh, list) else time(13, 0)
+            with col:
+                st.markdown(f"**{d:%A %b} {d.day}**")
+                working = st.toggle("Working", value=sh is not None, key=f"work-{d}")
+                begins = st.time_input("Starts", start, step=900, key=f"start-{d}")
+            picks.append((d, working, begins))
+        if st.form_submit_button("Save weekend", type="primary"):
+            for d, working, begins in picks:
+                if working:
+                    s = begins.hour * 60 + begins.minute
+                    shift = [to_hhmm(s), to_hhmm(s + round(length * 60))]
+                else:
+                    shift = None
+                store.set_day_override(d.isoformat(), {"day_job": False, "shift": shift})
+            st.rerun()
+
 week = plan_week(monday, cfg)
 
 # ---- the week at a glance ------------------------------------------------------------
