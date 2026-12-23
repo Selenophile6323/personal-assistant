@@ -4,6 +4,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from core import appointments as ap
 from core import money as mn
 from core import store, ui
 from core.planner import GROUPS, dur, fmt, now_and_next, plan_week, reminders
@@ -17,6 +18,16 @@ settings = store.get("settings")
 
 st.title(f"{today:%A, %B} {today.day}")
 st.markdown(f"*“{ui.daily(ui.QUOTES, today)}”*  \n✨ {ui.daily(ui.MANTRAS, today, 5)}")
+
+# ---- appointment reminders (the day before, and on the day) ---------------------------
+appts = store.appointments()
+cal_today = ui.now().date()
+for a in ap.on_day(appts, cal_today):
+    st.info(f"**Today:** {a['title']} {'at ' + ap.when(a) if a['time'] else '(all day)'}"
+            f"{', ' + a['place'] if a['place'] else ''}", icon="📌")
+for a in ap.reminders_for(appts, cal_today):
+    st.warning(f"**Reminder, tomorrow:** {a['title']}, {ap.when(a)}"
+               f"{', ' + a['place'] if a['place'] else ''}" + (f". {a['notes']}" if a['notes'] else ""), icon="🔔")
 
 # ---- headline tiles ------------------------------------------------------------
 cur, nxt = now_and_next(plan, minute)
