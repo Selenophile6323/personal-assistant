@@ -50,6 +50,8 @@ CREATE TABLE IF NOT EXISTS expenses      (id INTEGER PRIMARY KEY AUTOINCREMENT, 
 CREATE TABLE IF NOT EXISTS deposits      (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL,
                                           source TEXT NOT NULL, amount REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS balance_history (day TEXT PRIMARY KEY, total REAL NOT NULL);
+CREATE TABLE IF NOT EXISTS appointments  (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, time TEXT,
+                                          title TEXT NOT NULL, place TEXT, notes TEXT);
 """
 
 # Profile sections that are saved as editable JSON in the kv table.
@@ -82,6 +84,8 @@ def _seed(con: sqlite3.Connection) -> None:
     for e in fin.get("sample_expenses", []):
         con.execute("INSERT INTO expenses (day, category, description, amount, method) VALUES (?,?,?,?,?)",
                     (e["day"], e["category"], e["description"], e["amount"], e["method"]))
+    for a in prof.get("appointments", []):
+        add_appointment_to(con, a)
     total = sum(c["balance"] for c in fin["cards"])
     con.execute("INSERT OR REPLACE INTO balance_history VALUES (?, ?)", (date.today().isoformat(), total))
     con.execute("INSERT INTO kv VALUES ('seeded', 'true')")
@@ -224,10 +228,35 @@ def record_balance(day: str, total: float) -> None:
         con.commit()
 
 
+# ---- appointments ----------------------------------------------------------------
+
+def appointments() -> list[dict]:
+    with closing(connect()) as con:
+        return [dict(r) for r in con.execute("SELECT * FROM appointments ORDER BY day, time").fetchall()]
+
+
+def add_appointment_to(con: sqlite3.Connection, a: dict) -> None:
+    con.execute("INSERT INTO appointments (day, time, title, place, notes) VALUES (?,?,?,?,?)",
+                (a["day"], a.get("time") or None, a["title"], a.get("place", ""), a.get("notes", "")))
+
+
+def add_appointment(a: dict) -> None:
+    with closing(connect()) as con:
+        add_appointment_to(con, a)
+        con.commit()
+
+
+def delete_appointment(appt_id: int) -> None:
+    with closing(connect()) as con:
+        con.execute("DELETE FROM appointments WHERE id=?", (appt_id,))
+        con.commit()
+
+
 def export_all() -> dict:
     """Everything in the database, as plain JSON (for the backup download)."""
     with closing(connect()) as con:
         out = {"settings": {r["key"]: json.loads(r["value"]) for r in con.execute("SELECT * FROM kv")}}
-        for t in ["water", "checklist", "gratitude", "day_overrides", "expenses", "deposits", "balance_history"]:
+        for t in ["water", "checklist", "gratitude", "day_overrides", "expenses", "deposits", "balance_history",
+                  "appointments"]:
             out[t] = [dict(r) for r in con.execute(f"SELECT * FROM {t}")]
     return out
